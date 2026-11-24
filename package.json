@@ -1,0 +1,14 @@
+{
+  "name": "website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "brand": "node scripts/brand/brand.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}
