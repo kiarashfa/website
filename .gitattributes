@@ -7,3 +7,5 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.ttf binary
+*.bcmap binary

@@ -31,10 +31,7 @@
     <link rel="manifest" href="../assets/icons/site.webmanifest" />
 
     <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="../assets/vendor/fontawesome-free/6.4.0/css/all.min.css" />
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/variables.css" />
@@ -43,7 +40,7 @@
     <link rel="stylesheet" href="../assets/css/theme-light.css" />
 
     <!-- PDF.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="../assets/vendor/pdfjs-dist/3.11.174/pdf.min.js"></script>
   </head>
   <body>
     <!-- Custom Cursor -->
@@ -146,7 +143,7 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+          "three": "../assets/vendor/three/0.160.0/build/three.module.js"
         }
       }
     </script>
@@ -186,7 +183,7 @@
     <script>
       // PDF.js worker configuration
       pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        '../assets/vendor/pdfjs-dist/3.11.174/pdf.worker.min.js';
 
       // State
       let pdfDoc = null;
@@ -346,7 +343,7 @@
 
         const loadingTask = pdfjsLib.getDocument({
           url: docs[docType],
-          cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+          cMapUrl: '../assets/vendor/pdfjs-dist/3.11.174/cmaps/',
           cMapPacked: true,
         });
 

@@ -19,3 +19,4 @@ LICENSE
 # vendored or minified
 *.min.*
 public/vendor
+public/assets/vendor
