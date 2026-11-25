@@ -16,9 +16,13 @@
 
 It covers research focus, expertise and skills, and research impact, with pages for works and publications, a resume and CV, a blog, a photo gallery, educational resources, and PolyLab, a set of interactive demonstrations of AI-driven polymer reaction engineering.
 
-## License
+Under the hood, it is plain HTML, CSS and JavaScript with no build step, served as static files from GitHub Pages. Three.js draws the animated backgrounds: a neural network visualization in dark mode and a polymer reactor simulation in light mode.
+
+## License and credits
 
 This repository is published for transparency, not for reuse, and the code is not open source. All rights reserved: the terms are in [LICENSE](LICENSE).
+
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ---
 
