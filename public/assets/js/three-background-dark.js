@@ -1,5 +1,4 @@
-import * as THREE from "three";
-
+import * as THREE from 'three';
 
 function createCircleTexture() {
   const size = 64;
@@ -7,13 +6,10 @@ function createCircleTexture() {
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d');
 
-  const gradient = ctx.createRadialGradient(
-    size/2, size/2, 0,
-    size/2, size/2, size/2
-  );
-  gradient.addColorStop(0,   'rgba(255,255,255,1)');
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gradient.addColorStop(0, 'rgba(255,255,255,1)');
   gradient.addColorStop(0.5, 'rgba(255,255,255,0.9)');
-  gradient.addColorStop(1,   'rgba(255,255,255,0.1)');
+  gradient.addColorStop(1, 'rgba(255,255,255,0.1)');
 
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
@@ -21,18 +17,22 @@ function createCircleTexture() {
   const texture = new THREE.CanvasTexture(canvas);
   texture.minFilter = THREE.LinearFilter;
   texture.magFilter = THREE.LinearFilter;
-  texture.format   = THREE.RGBAFormat;
+  texture.format = THREE.RGBAFormat;
   return texture;
 }
 
-export function initThreeJS({ containerId = "canvas-container" } = {}) {
+export function initThreeJS({ containerId = 'canvas-container' } = {}) {
   const container = document.getElementById(containerId);
   if (!container) return { scene: null, camera: null, renderer: null, dispose: () => {} };
 
   /* ═══════════════════════════════════════════════════════════
      RENDERER & SCENE
      ═══════════════════════════════════════════════════════════ */
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false,
+    powerPreference: 'high-performance',
+  });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 1);
@@ -49,11 +49,11 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
   /* ═══════════════════════════════════════════════════════════
      PALETTE
      ═══════════════════════════════════════════════════════════ */
-  const TEAL      = new THREE.Color(0x49c5b6);
-  const CORAL     = new THREE.Color(0xff9398);
+  const TEAL = new THREE.Color(0x49c5b6);
+  const CORAL = new THREE.Color(0xff9398);
   const DEEP_TEAL = new THREE.Color(0x1a6b62);
-  const DIM_TEAL  = new THREE.Color(0x49c5b6).multiplyScalar(0.07);
-  const WHITE     = new THREE.Color(0xffffff);
+  const DIM_TEAL = new THREE.Color(0x49c5b6).multiplyScalar(0.07);
+  const WHITE = new THREE.Color(0xffffff);
 
   /* ═══════════════════════════════════════════════════════════
      SCROLL STATE — drives the camera journey
@@ -66,7 +66,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     scrollProgress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   /* ═══════════════════════════════════════════════════════════
@@ -80,45 +80,55 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
   }
-  window.addEventListener("mousemove", onMouseMove, { passive: true });
+  window.addEventListener('mousemove', onMouseMove, { passive: true });
 
   /* ═══════════════════════════════════════════════════════════
      CAMERA PATH — spline from vast distance into the core
      ═══════════════════════════════════════════════════════════ */
-  const cameraPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 30, 200),
-    new THREE.Vector3(-15, 20, 150),
-    new THREE.Vector3(10, 10, 100),
-    new THREE.Vector3(-5, 5, 60),
-    new THREE.Vector3(8, -2, 35),
-    new THREE.Vector3(-3, 3, 18),
-    new THREE.Vector3(2, -1, 6),
-  ], false, "catmullrom", 0.5);
+  const cameraPath = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(0, 30, 200),
+      new THREE.Vector3(-15, 20, 150),
+      new THREE.Vector3(10, 10, 100),
+      new THREE.Vector3(-5, 5, 60),
+      new THREE.Vector3(8, -2, 35),
+      new THREE.Vector3(-3, 3, 18),
+      new THREE.Vector3(2, -1, 6),
+    ],
+    false,
+    'catmullrom',
+    0.5,
+  );
 
-  const lookPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(-2, -1, 0),
-    new THREE.Vector3(3, 1, -5),
-    new THREE.Vector3(0, 0, -10),
-    new THREE.Vector3(2, -1, -15),
-    new THREE.Vector3(-1, 1, -8),
-    new THREE.Vector3(0, 0, 0),
-  ], false, "catmullrom", 0.5);
+  const lookPath = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(-2, -1, 0),
+      new THREE.Vector3(3, 1, -5),
+      new THREE.Vector3(0, 0, -10),
+      new THREE.Vector3(2, -1, -15),
+      new THREE.Vector3(-1, 1, -8),
+      new THREE.Vector3(0, 0, 0),
+    ],
+    false,
+    'catmullrom',
+    0.5,
+  );
 
   /* ═══════════════════════════════════════════════════════════
      NETWORK PARAMETERS
      ═══════════════════════════════════════════════════════════ */
-  const NUM_NODES      = 500;
+  const NUM_NODES = 500;
   const NETWORK_RADIUS = 55;
-  const CONNECT_DIST   = 12;
-  const MAX_EDGES_PER  = 5;
-  const PULSE_CAP      = 200;
-  const BURST_CAP      = 800;
+  const CONNECT_DIST = 12;
+  const MAX_EDGES_PER = 5;
+  const PULSE_CAP = 200;
+  const BURST_CAP = 800;
 
   const nodes = [];
   const edges = [];
-  let pulses  = [];
-  let bursts  = [];
+  let pulses = [];
+  let bursts = [];
   const edgeLookup = new Map();
 
   /* ═══════════════════════════════════════════════════════════
@@ -134,17 +144,20 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const u = Math.random();
       const r = NETWORK_RADIUS * Math.pow(u, 0.45);
       const theta = Math.random() * Math.PI * 2;
-      const phi   = Math.acos(2 * Math.random() - 1);
+      const phi = Math.acos(2 * Math.random() - 1);
 
       const p = new THREE.Vector3(
         r * Math.sin(phi) * Math.cos(theta),
         r * Math.sin(phi) * Math.sin(theta) * 0.7,
-        r * Math.cos(phi)
+        r * Math.cos(phi),
       );
 
       let ok = true;
       for (const q of positions) {
-        if (q.distanceTo(p) < minDist) { ok = false; break; }
+        if (q.distanceTo(p) < minDist) {
+          ok = false;
+          break;
+        }
       }
       if (ok) positions.push(p);
     }
@@ -152,17 +165,17 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     for (let i = 0; i < positions.length; i++) {
       const distFromCenter = positions[i].length();
       nodes.push({
-        pos:       positions[i],
-        restPos:   positions[i].clone(),
-        vel:       new THREE.Vector3(),
-        color:     Math.random() < 0.55 ? TEAL.clone() : CORAL.clone(),
-        energy:    0,
-        phase:     Math.random() * Math.PI * 2,
-        freq:      0.2 + Math.random() * 0.3,
+        pos: positions[i],
+        restPos: positions[i].clone(),
+        vel: new THREE.Vector3(),
+        color: Math.random() < 0.55 ? TEAL.clone() : CORAL.clone(),
+        energy: 0,
+        phase: Math.random() * Math.PI * 2,
+        freq: 0.2 + Math.random() * 0.3,
         neighbors: [],
         lastFired: -999,
-        radius:    distFromCenter,
-        baseSize:  0.5 + Math.random() * 0.6,
+        radius: distFromCenter,
+        baseSize: 0.5 + Math.random() * 0.6,
       });
     }
 
@@ -176,7 +189,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const take = Math.min(cands.length, MAX_EDGES_PER);
       for (let k = 0; k < take; k++) {
         const j = cands[k].j;
-        if (!edges.some(e => (e.a === i && e.b === j) || (e.a === j && e.b === i))) {
+        if (!edges.some((e) => (e.a === i && e.b === j) || (e.a === j && e.b === i))) {
           const idx = edges.length;
           edges.push({ a: i, b: j });
           nodes[i].neighbors.push(j);
@@ -196,8 +209,8 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     const circleTexture = createCircleTexture();
     const layers = [
       { count: 3000, radius: 300, size: 1.2, opacity: 0.35, color: new THREE.Color(0x334455) },
-      { count: 1500, radius: 180, size: 0.8, opacity: 0.5,  color: DEEP_TEAL },
-      { count: 800,  radius: 100, size: 0.5, opacity: 0.6,  color: new THREE.Color(0x49c5b6) },
+      { count: 1500, radius: 180, size: 0.8, opacity: 0.5, color: DEEP_TEAL },
+      { count: 800, radius: 100, size: 0.5, opacity: 0.6, color: new THREE.Color(0x49c5b6) },
     ];
     const group = new THREE.Group();
 
@@ -208,12 +221,12 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
         const r = layer.radius * (0.3 + Math.random() * 0.7);
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        positions[i3]     = r * Math.sin(phi) * Math.cos(theta);
+        positions[i3] = r * Math.sin(phi) * Math.cos(theta);
         positions[i3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.65;
         positions[i3 + 2] = r * Math.cos(phi);
       }
       const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const mat = new THREE.PointsMaterial({
         size: layer.size,
         color: layer.color,
@@ -222,8 +235,8 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         sizeAttenuation: true,
-	map: circleTexture,
-	alphaMap: circleTexture,
+        map: circleTexture,
+        alphaMap: circleTexture,
       });
       group.add(new THREE.Points(geo, mat));
     }
@@ -238,10 +251,10 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
   function createNebula() {
     const group = new THREE.Group();
     const shells = [
-      { r: 70, color: TEAL,  opacity: 0.018 },
+      { r: 70, color: TEAL, opacity: 0.018 },
       { r: 55, color: CORAL, opacity: 0.015 },
-      { r: 40, color: TEAL,  opacity: 0.022 },
-      { r: 25, color: CORAL, opacity: 0.02  },
+      { r: 40, color: TEAL, opacity: 0.022 },
+      { r: 25, color: CORAL, opacity: 0.02 },
     ];
 
     const vert = `
@@ -295,9 +308,9 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const geo = new THREE.IcosahedronGeometry(s.r, 4);
       const mat = new THREE.ShaderMaterial({
         uniforms: {
-          uColor:   { value: s.color.clone() },
+          uColor: { value: s.color.clone() },
           uOpacity: { value: s.opacity },
-          uTime:    { value: 0 },
+          uTime: { value: 0 },
         },
         vertexShader: vert,
         fragmentShader: frag,
@@ -320,24 +333,28 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
      ═══════════════════════════════════════════════════════════ */
   function createNodeSystem() {
     const count = nodes.length;
-    const pos    = new Float32Array(count * 3);
-    const col    = new Float32Array(count * 3);
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
     const energy = new Float32Array(count);
-    const sizes  = new Float32Array(count);
+    const sizes = new Float32Array(count);
 
     for (let i = 0; i < count; i++) {
       const n = nodes[i];
-      pos[i*3] = n.pos.x; pos[i*3+1] = n.pos.y; pos[i*3+2] = n.pos.z;
-      col[i*3] = n.color.r; col[i*3+1] = n.color.g; col[i*3+2] = n.color.b;
+      pos[i * 3] = n.pos.x;
+      pos[i * 3 + 1] = n.pos.y;
+      pos[i * 3 + 2] = n.pos.z;
+      col[i * 3] = n.color.r;
+      col[i * 3 + 1] = n.color.g;
+      col[i * 3 + 2] = n.color.b;
       energy[i] = 0;
-      sizes[i]  = n.baseSize;
+      sizes[i] = n.baseSize;
     }
 
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("aColor",   new THREE.BufferAttribute(col, 3));
-    geo.setAttribute("aEnergy",  new THREE.BufferAttribute(energy, 1));
-    geo.setAttribute("aSize",    new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aEnergy', new THREE.BufferAttribute(energy, 1));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
 
     const mat = new THREE.ShaderMaterial({
       uniforms: { uTime: { value: 0 }, uPixelRatio: { value: renderer.getPixelRatio() } },
@@ -393,8 +410,8 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
      ═══════════════════════════════════════════════════════════ */
   function createEdgeSystem() {
     const count = edges.length;
-    const pos     = new Float32Array(count * 6);
-    const col     = new Float32Array(count * 6);
+    const pos = new Float32Array(count * 6);
+    const col = new Float32Array(count * 6);
     const baseCol = new Float32Array(count * 6);
 
     for (let i = 0; i < count; i++) {
@@ -402,16 +419,24 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const a = nodes[e.a].pos;
       const b = nodes[e.b].pos;
       const i6 = i * 6;
-      pos[i6]=a.x; pos[i6+1]=a.y; pos[i6+2]=a.z;
-      pos[i6+3]=b.x; pos[i6+4]=b.y; pos[i6+5]=b.z;
-      baseCol[i6]=DIM_TEAL.r; baseCol[i6+1]=DIM_TEAL.g; baseCol[i6+2]=DIM_TEAL.b;
-      baseCol[i6+3]=DIM_TEAL.r; baseCol[i6+4]=DIM_TEAL.g; baseCol[i6+5]=DIM_TEAL.b;
-      col.set(baseCol.slice(i6, i6+6), i6);
+      pos[i6] = a.x;
+      pos[i6 + 1] = a.y;
+      pos[i6 + 2] = a.z;
+      pos[i6 + 3] = b.x;
+      pos[i6 + 4] = b.y;
+      pos[i6 + 5] = b.z;
+      baseCol[i6] = DIM_TEAL.r;
+      baseCol[i6 + 1] = DIM_TEAL.g;
+      baseCol[i6 + 2] = DIM_TEAL.b;
+      baseCol[i6 + 3] = DIM_TEAL.r;
+      baseCol[i6 + 4] = DIM_TEAL.g;
+      baseCol[i6 + 5] = DIM_TEAL.b;
+      col.set(baseCol.slice(i6, i6 + 6), i6);
     }
 
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("color",    new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
 
     const mat = new THREE.LineBasicMaterial({
       vertexColors: true,
@@ -431,14 +456,14 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
      PULSE SPRITES — glowing orbs traveling along edges
      ═══════════════════════════════════════════════════════════ */
   function createPulseSystem() {
-    const pos   = new Float32Array(PULSE_CAP * 3);
-    const col   = new Float32Array(PULSE_CAP * 3);
+    const pos = new Float32Array(PULSE_CAP * 3);
+    const col = new Float32Array(PULSE_CAP * 3);
     const sizes = new Float32Array(PULSE_CAP);
 
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("aColor",   new THREE.BufferAttribute(col, 3));
-    geo.setAttribute("aSize",    new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
 
     const mat = new THREE.ShaderMaterial({
       uniforms: { uPixelRatio: { value: renderer.getPixelRatio() } },
@@ -480,14 +505,14 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
      BURST PARTICLES — sparks on neuron fire
      ═══════════════════════════════════════════════════════════ */
   function createBurstSystem() {
-    const pos    = new Float32Array(BURST_CAP * 3);
-    const col    = new Float32Array(BURST_CAP * 3);
+    const pos = new Float32Array(BURST_CAP * 3);
+    const col = new Float32Array(BURST_CAP * 3);
     const alphas = new Float32Array(BURST_CAP);
 
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("aColor",   new THREE.BufferAttribute(col, 3));
-    geo.setAttribute("aAlpha",   new THREE.BufferAttribute(alphas, 1));
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aAlpha', new THREE.BufferAttribute(alphas, 1));
 
     const mat = new THREE.ShaderMaterial({
       uniforms: { uPixelRatio: { value: renderer.getPixelRatio() } },
@@ -539,7 +564,8 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     for (const neigh of n.neighbors) {
       if (pulses.length >= PULSE_CAP) break;
       pulses.push({
-        from: idx, to: neigh,
+        from: idx,
+        to: neigh,
         t: 0,
         speed: 0.2 + Math.random() * 0.3,
         color: n.color.clone(),
@@ -549,9 +575,9 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     const sparkCount = 5 + Math.floor(Math.random() * 6);
     for (let s = 0; s < sparkCount; s++) {
       if (bursts.length >= BURST_CAP) break;
-      const dir = new THREE.Vector3(
-        (Math.random()-0.5), (Math.random()-0.5), (Math.random()-0.5)
-      ).normalize().multiplyScalar(2 + Math.random() * 4);
+      const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5)
+        .normalize()
+        .multiplyScalar(2 + Math.random() * 4);
       bursts.push({
         pos: n.pos.clone(),
         vel: dir,
@@ -582,7 +608,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
   }
 
   function updateNodes(delta, time) {
-    const posArr    = nodeSystem.geo.attributes.position.array;
+    const posArr = nodeSystem.geo.attributes.position.array;
     const energyArr = nodeSystem.geo.attributes.aEnergy.array;
 
     const breathe = Math.sin(time * 0.25) * 0.012;
@@ -594,10 +620,13 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const drift = new THREE.Vector3(
         Math.sin(time * n.freq + n.phase) * 0.35,
         Math.cos(time * n.freq * 0.8 + n.phase * 1.3) * 0.28,
-        Math.sin(time * n.freq * 1.2 + n.phase * 0.7) * 0.22
+        Math.sin(time * n.freq * 1.2 + n.phase * 0.7) * 0.22,
       );
 
-      const breathDir = n.restPos.clone().normalize().multiplyScalar(breathe * n.radius);
+      const breathDir = n.restPos
+        .clone()
+        .normalize()
+        .multiplyScalar(breathe * n.radius);
 
       const toMouse = new THREE.Vector3().subVectors(mouse3D, n.pos);
       const dMouse = toMouse.length();
@@ -605,7 +634,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
         const strength = Math.pow(1 - dMouse / 16, 2);
         const tangent = new THREE.Vector3(-toMouse.y, toMouse.x, toMouse.z * 0.3).normalize();
         const attract = toMouse.normalize().multiplyScalar(strength * 1.5);
-        const swirl   = tangent.multiplyScalar(strength * 3.0);
+        const swirl = tangent.multiplyScalar(strength * 3.0);
         n.vel.add(swirl.add(attract).multiplyScalar(delta));
       }
 
@@ -618,12 +647,14 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       n.pos.add(breathDir);
 
       const i3 = i * 3;
-      posArr[i3] = n.pos.x; posArr[i3+1] = n.pos.y; posArr[i3+2] = n.pos.z;
+      posArr[i3] = n.pos.x;
+      posArr[i3 + 1] = n.pos.y;
+      posArr[i3 + 2] = n.pos.z;
       energyArr[i] = n.energy;
     }
 
     nodeSystem.geo.attributes.position.needsUpdate = true;
-    nodeSystem.geo.attributes.aEnergy.needsUpdate  = true;
+    nodeSystem.geo.attributes.aEnergy.needsUpdate = true;
     nodeSystem.mat.uniforms.uTime.value = time;
   }
 
@@ -637,29 +668,43 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const b = nodes[e.b];
       const i6 = i * 6;
 
-      pos[i6]=a.pos.x; pos[i6+1]=a.pos.y; pos[i6+2]=a.pos.z;
-      pos[i6+3]=b.pos.x; pos[i6+4]=b.pos.y; pos[i6+5]=b.pos.z;
+      pos[i6] = a.pos.x;
+      pos[i6 + 1] = a.pos.y;
+      pos[i6 + 2] = a.pos.z;
+      pos[i6 + 3] = b.pos.x;
+      pos[i6 + 4] = b.pos.y;
+      pos[i6 + 5] = b.pos.z;
 
-      const mx=(a.pos.x+b.pos.x)*0.5, my=(a.pos.y+b.pos.y)*0.5, mz=(a.pos.z+b.pos.z)*0.5;
-      const dM = Math.sqrt((mx-mouse3D.x)**2 + (my-mouse3D.y)**2 + (mz-mouse3D.z)**2);
+      const mx = (a.pos.x + b.pos.x) * 0.5,
+        my = (a.pos.y + b.pos.y) * 0.5,
+        mz = (a.pos.z + b.pos.z) * 0.5;
+      const dM = Math.sqrt((mx - mouse3D.x) ** 2 + (my - mouse3D.y) ** 2 + (mz - mouse3D.z) ** 2);
       if (dM < 14) {
-        const g = Math.pow(1-dM/14, 2) * 0.35;
-        col[i6]+=TEAL.r*g; col[i6+1]+=TEAL.g*g; col[i6+2]+=TEAL.b*g;
-        col[i6+3]+=TEAL.r*g; col[i6+4]+=TEAL.g*g; col[i6+5]+=TEAL.b*g;
+        const g = Math.pow(1 - dM / 14, 2) * 0.35;
+        col[i6] += TEAL.r * g;
+        col[i6 + 1] += TEAL.g * g;
+        col[i6 + 2] += TEAL.b * g;
+        col[i6 + 3] += TEAL.r * g;
+        col[i6 + 4] += TEAL.g * g;
+        col[i6 + 5] += TEAL.b * g;
       }
 
       const eA = a.energy * 0.5;
       const eB = b.energy * 0.5;
       if (eA > 0.02) {
-        col[i6]+=a.color.r*eA; col[i6+1]+=a.color.g*eA; col[i6+2]+=a.color.b*eA;
+        col[i6] += a.color.r * eA;
+        col[i6 + 1] += a.color.g * eA;
+        col[i6 + 2] += a.color.b * eA;
       }
       if (eB > 0.02) {
-        col[i6+3]+=b.color.r*eB; col[i6+4]+=b.color.g*eB; col[i6+5]+=b.color.b*eB;
+        col[i6 + 3] += b.color.r * eB;
+        col[i6 + 4] += b.color.g * eB;
+        col[i6 + 5] += b.color.b * eB;
       }
     }
 
     geo.attributes.position.needsUpdate = true;
-    geo.attributes.color.needsUpdate    = true;
+    geo.attributes.color.needsUpdate = true;
   }
 
   function updatePulses(delta, time) {
@@ -681,8 +726,12 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       if (eIdx !== undefined) {
         const bright = Math.sin(p.t * Math.PI) * 0.9;
         const i6 = eIdx * 6;
-        eCol[i6]+=p.color.r*bright; eCol[i6+1]+=p.color.g*bright; eCol[i6+2]+=p.color.b*bright;
-        eCol[i6+3]+=p.color.r*bright; eCol[i6+4]+=p.color.g*bright; eCol[i6+5]+=p.color.b*bright;
+        eCol[i6] += p.color.r * bright;
+        eCol[i6 + 1] += p.color.g * bright;
+        eCol[i6 + 2] += p.color.b * bright;
+        eCol[i6 + 3] += p.color.r * bright;
+        eCol[i6 + 4] += p.color.g * bright;
+        eCol[i6 + 5] += p.color.b * bright;
       }
     }
     edgeSystem.geo.attributes.color.needsUpdate = true;
@@ -692,33 +741,33 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       if (i < active.length) {
         const p = active[i];
         const from = nodes[p.from].pos;
-        const to   = nodes[p.to].pos;
+        const to = nodes[p.to].pos;
         const t = p.t;
 
         // Slight arc via bezier
         const mid = new THREE.Vector3().lerpVectors(from, to, 0.5);
         const dir = new THREE.Vector3().subVectors(to, from);
-        const perp = new THREE.Vector3(-dir.y, dir.x, dir.z*0.5).normalize();
+        const perp = new THREE.Vector3(-dir.y, dir.x, dir.z * 0.5).normalize();
         mid.add(perp.multiplyScalar(Math.sin(t * Math.PI) * 0.6));
 
         const omt = 1 - t;
-        pPos[i3]   = omt*omt*from.x + 2*omt*t*mid.x + t*t*to.x;
-        pPos[i3+1] = omt*omt*from.y + 2*omt*t*mid.y + t*t*to.y;
-        pPos[i3+2] = omt*omt*from.z + 2*omt*t*mid.z + t*t*to.z;
+        pPos[i3] = omt * omt * from.x + 2 * omt * t * mid.x + t * t * to.x;
+        pPos[i3 + 1] = omt * omt * from.y + 2 * omt * t * mid.y + t * t * to.y;
+        pPos[i3 + 2] = omt * omt * from.z + 2 * omt * t * mid.z + t * t * to.z;
 
         const brightness = 0.8 + Math.sin(t * Math.PI) * 0.8;
-        pCol[i3]   = p.color.r*brightness + 0.3;
-        pCol[i3+1] = p.color.g*brightness + 0.2;
-        pCol[i3+2] = p.color.b*brightness + 0.2;
-        pSiz[i]    = 0.6 + Math.sin(t * Math.PI) * 0.5;
+        pCol[i3] = p.color.r * brightness + 0.3;
+        pCol[i3 + 1] = p.color.g * brightness + 0.2;
+        pCol[i3 + 2] = p.color.b * brightness + 0.2;
+        pSiz[i] = 0.6 + Math.sin(t * Math.PI) * 0.5;
       } else {
         pSiz[i] = 0;
       }
     }
 
     pulseSystem.geo.attributes.position.needsUpdate = true;
-    pulseSystem.geo.attributes.aColor.needsUpdate   = true;
-    pulseSystem.geo.attributes.aSize.needsUpdate    = true;
+    pulseSystem.geo.attributes.aColor.needsUpdate = true;
+    pulseSystem.geo.attributes.aSize.needsUpdate = true;
     pulses = active;
   }
 
@@ -740,8 +789,12 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       const i3 = i * 3;
       if (i < active.length) {
         const b = active[i];
-        bPos[i3]=b.pos.x; bPos[i3+1]=b.pos.y; bPos[i3+2]=b.pos.z;
-        bCol[i3]=b.color.r; bCol[i3+1]=b.color.g; bCol[i3+2]=b.color.b;
+        bPos[i3] = b.pos.x;
+        bPos[i3 + 1] = b.pos.y;
+        bPos[i3 + 2] = b.pos.z;
+        bCol[i3] = b.color.r;
+        bCol[i3 + 1] = b.color.g;
+        bCol[i3 + 2] = b.color.b;
         bAlp[i] = b.life;
       } else {
         bAlp[i] = 0;
@@ -749,8 +802,8 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     }
 
     burstSys.geo.attributes.position.needsUpdate = true;
-    burstSys.geo.attributes.aColor.needsUpdate   = true;
-    burstSys.geo.attributes.aAlpha.needsUpdate   = true;
+    burstSys.geo.attributes.aColor.needsUpdate = true;
+    burstSys.geo.attributes.aAlpha.needsUpdate = true;
     bursts = active;
   }
 
@@ -817,11 +870,15 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     if (e.button !== 0) return;
     const mx = (e.clientX / window.innerWidth) * 2 - 1;
     const my = -(e.clientY / window.innerHeight) * 2 + 1;
-    let closest = -1, minD = Infinity;
+    let closest = -1,
+      minD = Infinity;
     for (let i = 0; i < nodes.length; i++) {
       const s = nodes[i].pos.clone().project(camera);
       const d = Math.hypot(s.x - mx, s.y - my);
-      if (d < minD) { minD = d; closest = i; }
+      if (d < minD) {
+        minD = d;
+        closest = i;
+      }
     }
     if (closest !== -1 && minD < 0.12) {
       const now = clock.getElapsedTime();
@@ -832,7 +889,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
       }
     }
   }
-  window.addEventListener("click", onClick);
+  window.addEventListener('click', onClick);
 
   /* ═══════════════════════════════════════════════════════════
      NEBULA + DUST ANIMATION
@@ -862,7 +919,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
     pulseSystem.geo.parent && (pulseSystem.points.material.uniforms.uPixelRatio.value = pr);
     burstSys.points.material.uniforms.uPixelRatio.value = pr;
   }
-  window.addEventListener("resize", onResize);
+  window.addEventListener('resize', onResize);
 
   /* ═══════════════════════════════════════════════════════════
      MAIN LOOP
@@ -871,7 +928,7 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
 
   function animate() {
     const delta = Math.min(clock.getDelta(), 0.05);
-    const time  = clock.getElapsedTime();
+    const time = clock.getElapsedTime();
 
     updateCamera(time);
     updateMouse3D();
@@ -894,14 +951,14 @@ export function initThreeJS({ containerId = "canvas-container" } = {}) {
      ═══════════════════════════════════════════════════════════ */
   function dispose() {
     if (animId) cancelAnimationFrame(animId);
-    window.removeEventListener("resize", onResize);
-    window.removeEventListener("mousemove", onMouseMove);
-    window.removeEventListener("click", onClick);
-    window.removeEventListener("scroll", onScroll);
-    scene.traverse(child => {
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('mousemove', onMouseMove);
+    window.removeEventListener('click', onClick);
+    window.removeEventListener('scroll', onScroll);
+    scene.traverse((child) => {
       if (child.geometry) child.geometry.dispose();
       if (child.material) {
-        if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
         else child.material.dispose();
       }
     });
