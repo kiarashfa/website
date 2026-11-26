@@ -1078,6 +1078,36 @@ h1.page-title {
   font-size: 0.9rem;
 }
 
+/* Privacy and cookie settings links (footer and the Privacy section) */
+.footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: none;
+  pointer-events: auto;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+.privacy-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.privacy-text a {
+  color: var(--accent);
+}
+
 /* ═══════════════════════════════════════════════════════════
    SCROLL INDICATOR
    ═══════════════════════════════════════════════════════════ */

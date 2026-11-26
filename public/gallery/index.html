@@ -35,6 +35,11 @@
     <link rel="stylesheet" href="../assets/css/style.css" />
     <link rel="stylesheet" href="../assets/css/pages.css" />
     <link rel="stylesheet" href="../assets/css/theme-light.css" />
+    <script>
+      window.CONSENT_PRIVACY_HREF = '../#privacy';
+    </script>
+    <script src="../measurement-id.js"></script>
+    <script src="../consent.js" defer></script>
   </head>
   <body>
     <!-- Custom Cursor -->
@@ -90,6 +95,13 @@
         <i class="fas fa-images"></i>
         <p>No images found in this category</p>
       </div>
+
+      <footer class="footer">
+        <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.7">
+          <a href="../#privacy" class="footer-link">Privacy</a> &middot;
+          <button type="button" class="footer-link" data-consent-open>Cookie settings</button>
+        </p>
+      </footer>
     </div>
 
     <!-- Lightbox Modal -->

@@ -261,6 +261,7 @@
         gap: 16px;
         pointer-events: auto;
       }
+      #obs-cookie-btn,
       #obs-theme-btn {
         background: rgba(73, 197, 182, 0.06);
         border: 1px solid rgba(73, 197, 182, 0.18);
@@ -273,16 +274,19 @@
         cursor: pointer;
         transition: all 0.3s ease;
       }
+      [data-theme='light'] #obs-cookie-btn,
       [data-theme='light'] #obs-theme-btn {
         background: rgba(185, 90, 55, 0.05);
         border-color: rgba(185, 90, 55, 0.15);
         color: rgba(185, 90, 55, 0.6);
       }
+      #obs-cookie-btn:hover,
       #obs-theme-btn:hover {
         background: rgba(73, 197, 182, 0.14);
         border-color: rgba(73, 197, 182, 0.4);
         color: rgba(73, 197, 182, 1);
       }
+      [data-theme='light'] #obs-cookie-btn:hover,
       [data-theme='light'] #obs-theme-btn:hover {
         background: rgba(185, 90, 55, 0.12);
         border-color: rgba(185, 90, 55, 0.4);
@@ -389,6 +393,11 @@
         }
       }
     </style>
+    <script>
+      window.CONSENT_PRIVACY_HREF = '../#privacy';
+    </script>
+    <script src="../measurement-id.js"></script>
+    <script src="../consent.js" defer></script>
   </head>
   <body>
     <div id="canvas-container"></div>
@@ -511,6 +520,7 @@
       <button id="obs-theme-btn" onclick="toggleTheme()">
         <i id="theme-toggle-icon" class="fas fa-moon"></i> THEME
       </button>
+      <button id="obs-cookie-btn" type="button" data-consent-open>COOKIES</button>
       <a id="obs-back" href="../index.html"><i class="fas fa-house"></i> HOME</a>
     </div>
 

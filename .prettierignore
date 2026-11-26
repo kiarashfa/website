@@ -20,3 +20,6 @@ LICENSE
 *.min.*
 public/vendor
 public/assets/vendor
+
+# generated cookie bar (shared code)
+public/consent.js

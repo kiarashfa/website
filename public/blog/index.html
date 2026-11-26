@@ -39,6 +39,11 @@
 
     <!-- Marked.js for Markdown rendering -->
     <script src="../assets/vendor/marked/11.1.1/marked.min.js"></script>
+    <script>
+      window.CONSENT_PRIVACY_HREF = '../#privacy';
+    </script>
+    <script src="../measurement-id.js"></script>
+    <script src="../consent.js" defer></script>
   </head>
   <body>
     <!-- Custom Cursor -->
@@ -98,6 +103,13 @@
       <div id="post-view" class="post-view">
         <!-- Content will be loaded here dynamically -->
       </div>
+
+      <footer class="footer">
+        <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.7">
+          <a href="../#privacy" class="footer-link">Privacy</a> &middot;
+          <button type="button" class="footer-link" data-consent-open>Cookie settings</button>
+        </p>
+      </footer>
     </div>
 
     <!-- Three.js Import Map -->
