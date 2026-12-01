@@ -23,7 +23,7 @@ expressly permitted below.
   1. THREE.JS BACKGROUNDS & VISUAL DESIGN
 ================================================================================
 
-The Three.js background animations (three-background.js and
+The Three.js background animations (three-background-dark.js and
 three-background-light.js), including the dark-mode neural network
 visualization and the light-mode polymer reactor simulation, are original
 creative works. These files, their algorithms, visual design, animation
@@ -93,7 +93,7 @@ You MAY:
 ================================================================================
 
 The PolyLab interactive demonstrations, including the PCINN demo and the
-reinforcement learning reactor control demo (polylab.html and associated
+reinforcement learning reactor control demo (the public/polylab/ folder and associated
 scripts), are original works that represent published and ongoing research.
 
 You MAY NOT:

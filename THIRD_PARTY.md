@@ -43,6 +43,10 @@ The nine graphical abstracts in `public/works/files/` (files named `GA_*`) belon
 
 The figures `public/blog/files/2026-02-03-ML_Fig1.jpg` and `public/blog/files/2026-02-05-ML_Fig2.jpg`, and the cover images of the same two posts (`2026-02-03-ML_paradigms.jpg` and `2026-02-05-ML_methods.jpg`), come from Farajzadehahary et al., "Adding machine learning to the polymer reaction engineering toolbox," Progress in Polymer Science, Vol. 170, 2025 ([doi:10.1016/j.progpolymsci.2025.102029](https://doi.org/10.1016/j.progpolymsci.2025.102029)), reproduced by the first author. Each post credits its figure in its caption, and `public/blog/posts.json` credits the cover images.
 
+### Own work
+
+The blog covers `public/blog/files/2025-02-10-RL_Journey.jpg`, `2025-12-18-polymatai.jpg` and `2026-01-05-backgrounds.jpg`, the Moldflow teaser (`public/resources/files/Moldflow_Teaser_Video.mp4` and its thumbnail), and the profile photo `public/assets/imgs/MyPic.png` are the author's own work.
+
 ## License texts
 
 <details>
