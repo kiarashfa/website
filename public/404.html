@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GitHub Pages serves this file for a miss at any depth, so every relative URL below
+         (styles, scripts and the links the navigation builds) resolves against the site folder. -->
+    <base href="/website/" />
+    <title>Not found · KiarashFa</title>
+    <meta name="description" content="There is no page at this address. Return to the home page." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" />
+
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="assets/vendor/fontawesome-free/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/variables.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/theme-light.css" />
+    <style>
+      .nf {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7rem 1.5rem 4rem;
+        overflow: hidden;
+        text-align: center;
+      }
+      .nf svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .nf .nf-edges {
+        stroke: var(--accent);
+        stroke-opacity: 0.35;
+        stroke-width: 1.2;
+      }
+      .nf .nf-nodes {
+        fill: var(--accent);
+        fill-opacity: 0.8;
+      }
+      .nf .nf-nodes .nf-warm {
+        fill: var(--accent2);
+      }
+      .nf .nf-stray {
+        stroke: var(--accent);
+        stroke-opacity: 0.55;
+        stroke-width: 1.5;
+        stroke-dasharray: 4 6;
+        fill: none;
+      }
+      .nf-text {
+        position: relative;
+        max-width: 640px;
+      }
+      /* A soft patch of the page colour keeps the words readable over the network. */
+      .nf-text::before {
+        content: '';
+        position: absolute;
+        inset: -4rem -5rem;
+        z-index: -1;
+        background: radial-gradient(closest-side, rgba(var(--bg-rgb), 0.92), transparent);
+      }
+      .nf-text h1 {
+        margin: 0;
+        font-size: clamp(5rem, 18vw, 7.5rem);
+        font-weight: 300;
+        line-height: 1;
+        letter-spacing: 0.3em;
+        padding-left: 0.3em;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nf-text h2 {
+        margin: 0.4rem 0 0;
+        font-size: clamp(1.1rem, 4vw, 1.75rem);
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+      .nf-text p {
+        margin: 1.25rem auto 0;
+        max-width: 34rem;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--text-muted);
+      }
+      .nf-btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.85rem 1.9rem;
+        border: 1.5px solid var(--accent);
+        border-radius: 6px;
+        color: var(--accent);
+        font-size: 0.9rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: none;
+        transition: background 0.2s ease;
+      }
+      .nf-btn:hover,
+      .nf-btn:focus-visible {
+        background: var(--accent-bg-hover);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nf,
+        .nf * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor"></div>
+
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-logo">KF</a>
+      <ul class="nav-links" id="nav-links"></ul>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+    <div class="nav-overlay" id="nav-overlay"></div>
+    <div class="nav-drawer" id="nav-drawer"></div>
+
+    <main class="nf">
+      <svg
+        class="nf-art"
+        viewBox="0 0 1280 680"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g class="nf-edges">
+          <line x1="160" y1="210" x2="300" y2="330" />
+          <line x1="300" y1="330" x2="210" y2="470" />
+          <line x1="300" y1="330" x2="420" y2="420" />
+          <line x1="420" y1="420" x2="520" y2="250" />
+          <line x1="520" y1="250" x2="430" y2="150" />
+          <line x1="760" y1="230" x2="930" y2="340" />
+          <line x1="930" y1="340" x2="1100" y2="230" />
+          <line x1="930" y1="340" x2="1010" y2="480" />
+          <line x1="1010" y1="480" x2="820" y2="500" />
+          <line x1="820" y1="500" x2="760" y2="230" />
+          <line x1="210" y1="470" x2="120" y2="560" />
+          <line x1="420" y1="420" x2="640" y2="560" />
+          <line x1="640" y1="560" x2="820" y2="500" />
+          <line x1="1100" y1="230" x2="1160" y2="410" />
+          <line x1="1160" y1="410" x2="1010" y2="480" />
+          <line x1="430" y1="150" x2="160" y2="210" />
+          <line x1="760" y1="230" x2="900" y2="130" />
+          <line x1="900" y1="130" x2="1100" y2="230" />
+        </g>
+        <g class="nf-nodes">
+          <circle cx="160" cy="210" r="5" />
+          <circle cx="300" cy="330" r="3.5" />
+          <circle cx="210" cy="470" r="3.5" />
+          <circle cx="420" cy="420" r="5" />
+          <circle cx="520" cy="250" r="3.5" />
+          <circle cx="760" cy="230" r="3.5" />
+          <circle cx="930" cy="340" r="5" />
+          <circle cx="1100" cy="230" r="3.5" />
+          <circle cx="1010" cy="480" r="3.5" />
+          <circle cx="820" cy="500" r="5" />
+          <circle cx="120" cy="560" r="3.5" />
+          <circle cx="640" cy="560" r="3.5" />
+          <circle cx="1160" cy="410" r="5" />
+          <circle cx="430" cy="150" r="3.5" />
+          <circle cx="900" cy="130" r="3.5" />
+          <circle class="nf-warm" cx="760" cy="230" r="4" />
+          <circle class="nf-warm" cx="1100" cy="230" r="4" />
+          <circle class="nf-warm" cx="210" cy="470" r="4" />
+        </g>
+        <line class="nf-stray" x1="520" y1="250" x2="620" y2="330" />
+        <circle class="nf-stray" cx="632" cy="342" r="11" />
+      </svg>
+      <div class="nf-text">
+        <h1>404</h1>
+        <h2>This node is not connected</h2>
+        <p>
+          The page you were looking for is not in the network. It may have moved, or the link may
+          have a typo in it.
+        </p>
+        <a class="nf-btn" href="./">Return home</a>
+      </div>
+    </main>
+
+    <!-- Cookie bar: Google Analytics loads only after the visitor accepts -->
+    <script src="measurement-id.js"></script>
+    <script src="consent.js"></script>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
