@@ -17,7 +17,7 @@ export default {
   primary: '#48c8b8',
   secondary: '#2a7fb0',
   // The icon tile shown on the card.
-  icon: 'public/assets/icons/android-chrome-512x512.png',
+  icon: 'public/icon-512.png',
   bodyFont: 'Grotesk',
   fonts: [
     { family: 'Grotesk', file: 'scripts/brand/fonts/space-grotesk-700-normal.woff', weight: 700 },
