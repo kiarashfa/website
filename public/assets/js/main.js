@@ -66,6 +66,7 @@ document.addEventListener('mousemove', (e) => {
 });
 
 function animateCursor() {
+  if (!cursor) return; // some pages have no custom cursor
   cursorX += (mouseX - cursorX) * 0.25;
   cursorY += (mouseY - cursorY) * 0.25;
   cursor.style.left = cursorX + 'px';
@@ -74,8 +75,8 @@ function animateCursor() {
 }
 animateCursor();
 
-document.addEventListener('mousedown', () => cursor.classList.add('active'));
-document.addEventListener('mouseup', () => cursor.classList.remove('active'));
+document.addEventListener('mousedown', () => cursor?.classList.add('active'));
+document.addEventListener('mouseup', () => cursor?.classList.remove('active'));
 
 // ===========================
 // NAVIGATION — single source of truth
