@@ -278,16 +278,11 @@ body {
 }
 
 .nav-logo {
-  font-size: 1.5rem;
-  font-weight: 300;
-  letter-spacing: 0.2em;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
   pointer-events: auto;
   cursor: none;
-  text-decoration: none;
+}
+.nav-logo img {
+  display: block;
 }
 
 /* Desktop inline links (Home, Works, Contact) */
